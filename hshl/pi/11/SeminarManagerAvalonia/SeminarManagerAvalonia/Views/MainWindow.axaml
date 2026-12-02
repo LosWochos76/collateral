@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+        x:Class="SeminarManagerAvalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SeminarManager" Width="900" Height="550">
+
+    <!-- DrawerPage: Seitenmenü (ersetzt das Datei-Menü der WPF-Version) -->
+    <DrawerPage Header="SeminarManager" DrawerLength="200">
+        <DrawerPage.Drawer>
+            <StackPanel Margin="8" Spacing="4">
+                <Button HorizontalAlignment="Stretch" Content="Laden" Command="{Binding LoadCommand}" />
+                <Button HorizontalAlignment="Stretch" Content="Speichern" Command="{Binding SaveCommand}" />
+                <Button HorizontalAlignment="Stretch" Content="Beenden" Command="{Binding ExitApplicationCommand}" />
+            </StackPanel>
+        </DrawerPage.Drawer>
+
+        <!-- TabbedPage: ersetzt die Umschalter Personen/Seminare -->
+        <TabbedPage TabPlacement="Top">
+            <!-- Jeder Reiter hat eine eigene NavigationPage mit eigenem Stapel -->
+            <NavigationPage x:Name="PersonenPage" Header="Personen">
+                <NavigationPage.PageTransition>
+                    <PageSlide Duration="0:0:0.3" Orientation="Horizontal" />
+                </NavigationPage.PageTransition>
+            </NavigationPage>
+            <NavigationPage x:Name="SeminarePage" Header="Seminare">
+                <NavigationPage.PageTransition>
+                    <PageSlide Duration="0:0:0.3" Orientation="Horizontal" />
+                </NavigationPage.PageTransition>
+            </NavigationPage>
+
+            <!-- CarouselPage: kurze Einführung zum Durchwischen -->
+            <CarouselPage Header="Einführung">
+                <ContentPage Header="Willkommen">
+                    <TextBlock Text="Willkommen beim SeminarManager!" Margin="16" />
+                </ContentPage>
+                <ContentPage Header="Personen">
+                    <TextBlock Text="Hier verwalten Sie Kunden und Dozenten." Margin="16" />
+                </ContentPage>
+                <ContentPage Header="Seminare">
+                    <TextBlock Text="Hier planen Sie Ihre Seminare." Margin="16" />
+                </ContentPage>
+            </CarouselPage>
+        </TabbedPage>
+    </DrawerPage>
+</Window>

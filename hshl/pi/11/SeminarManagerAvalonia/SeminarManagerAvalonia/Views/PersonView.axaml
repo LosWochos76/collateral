@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+             x:Class="SeminarManagerAvalonia.Views.PersonView"
+             x:DataType="vm:PersonViewModel">
+    <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="5" Spacing="4">
+            <Button IsDefault="True" Command="{Binding OkCommand}">Ok</Button>
+            <Button IsCancel="True" Command="{Binding CancelCommand}">Abbrechen</Button>
+        </StackPanel>
+        <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto" Margin="5" VerticalAlignment="Top">
+            <Label Margin="2" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Right">Vorname:</Label>
+            <TextBox Margin="2" Grid.Column="1" Grid.Row="0" MinWidth="200" Text="{Binding Vorname}" />
+            <Label Margin="2" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Right">Nachname:</Label>
+            <TextBox Margin="2" Grid.Column="1" Grid.Row="1" MinWidth="200" Text="{Binding Nachname}" />
+            <Label Margin="2" Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right">Geburtstag:</Label>
+            <CalendarDatePicker Margin="2" Grid.Column="1" Grid.Row="2" SelectedDate="{Binding Geburtstag}" />
+        </Grid>
+    </DockPanel>
+</UserControl>

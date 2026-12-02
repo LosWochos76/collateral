@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+             xmlns:m="using:SeminarManagerAvalonia.Models"
+             xmlns:v="using:SeminarManagerAvalonia.Views"
+             x:Class="SeminarManagerAvalonia.Views.SeminarView"
+             x:DataType="vm:SeminarViewModel">
+    <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="5" Spacing="4">
+            <Button IsDefault="True" Command="{Binding OkCommand}">Ok</Button>
+            <Button IsCancel="True" Command="{Binding CancelCommand}">Abbrechen</Button>
+            <TextBlock Text="{Binding Fehlermeldung}" Foreground="Red" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto" Margin="5" VerticalAlignment="Top">
+            <Label Margin="2" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Right">Name:</Label>
+            <TextBox Margin="2" Grid.Column="1" Grid.Row="0" MinWidth="200" Text="{Binding Name}" />
+            <Label Margin="2" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Right">Dozent:</Label>
+            <ComboBox Margin="2" Grid.Column="1" Grid.Row="1" ItemsSource="{Binding Persons}" SelectedItem="{Binding Dozent}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:Person">
+                        <TextBlock Text="{Binding VollerName}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Label Margin="2" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right">Teilnehmer:</Label>
+            <v:PersonMultiSelectView Margin="2" Grid.Column="1" Grid.Row="2" DataContext="{Binding MultiSelect}" />
+        </Grid>
+    </DockPanel>
+</UserControl>

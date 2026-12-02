@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+             xmlns:m="using:SeminarManagerAvalonia.Models"
+             x:Class="SeminarManagerAvalonia.Views.PersonMultiSelectView"
+             x:DataType="vm:PersonMultiSelectViewModel">
+    <Grid ColumnDefinitions="3*,*,3*" RowDefinitions="Auto,Auto">
+        <Label Grid.Column="0" Grid.Row="0">Mögliche Personen:</Label>
+        <Label Grid.Column="2" Grid.Row="0">Ausgewählte Personen:</Label>
+        <ListBox Grid.Column="0" Grid.Row="1" ItemsSource="{Binding UnselectedElements}" MinHeight="100" MinWidth="100"
+                 SelectionMode="Single" SelectedItem="{Binding SelectableItem}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="m:Person">
+                    <TextBlock Text="{Binding VollerName}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Column="1" Grid.Row="1" Spacing="4" Margin="5">
+            <Button HorizontalAlignment="Stretch" Command="{Binding SelectItemCommand}">Hinzufügen</Button>
+            <Button HorizontalAlignment="Stretch" Command="{Binding RemoveItemCommand}">Entfernen</Button>
+        </StackPanel>
+        <ListBox Grid.Column="2" Grid.Row="1" ItemsSource="{Binding SelectedElements}" MinHeight="100" MinWidth="100"
+                 SelectionMode="Single" SelectedItem="{Binding RemovableItem}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="m:Person">
+                    <TextBlock Text="{Binding VollerName}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>

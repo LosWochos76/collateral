@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+             xmlns:m="using:SeminarManagerAvalonia.Models"
+             x:Class="SeminarManagerAvalonia.Views.SeminarListView"
+             x:DataType="vm:SeminarListViewModel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="4">
+            <Button Command="{Binding NewElementCommand}">Neu</Button>
+            <Button Command="{Binding EditElementCommand}">Bearbeiten</Button>
+            <Button Command="{Binding RemoveElementCommand}">Entfernen</Button>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Elements}" SelectionMode="Single" SelectedItem="{Binding SelectedElement}"
+                  IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" x:DataType="m:Seminar" MinWidth="300" />
+                <DataGridTextColumn Header="Dozent" Binding="{Binding Dozent.VollerName}" x:DataType="m:Seminar" MinWidth="200" />
+                <DataGridTextColumn Header="Teilnehmer" Binding="{Binding AnzahlTeilnehmer}" x:DataType="m:Seminar" MinWidth="50" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

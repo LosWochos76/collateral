@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeminarManagerAvalonia.ViewModels"
+             xmlns:m="using:SeminarManagerAvalonia.Models"
+             x:Class="SeminarManagerAvalonia.Views.PersonListView"
+             x:DataType="vm:PersonListViewModel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="4">
+            <Button Command="{Binding NewElementCommand}">Neu</Button>
+            <Button Command="{Binding EditElementCommand}">Bearbeiten</Button>
+            <Button Command="{Binding RemoveElementCommand}">Entfernen</Button>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Elements}" SelectionMode="Single" SelectedItem="{Binding SelectedElement}"
+                  IsReadOnly="True" AutoGenerateColumns="False" x:DataType="vm:PersonListViewModel">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Vorname" Binding="{Binding Vorname}" x:DataType="m:Person" MinWidth="200" />
+                <DataGridTextColumn Header="Nachname" Binding="{Binding Nachname}" x:DataType="m:Person" MinWidth="200" />
+                <DataGridTextColumn Header="Geburtstag" Binding="{Binding Geburtstag, StringFormat='{}{0:dd.MM.yyyy}'}" x:DataType="m:Person" MinWidth="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
